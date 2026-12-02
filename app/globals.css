@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: #FAF7F2;
+  --color-backdrop: #EFECE6;
+  --color-sage: #2F4538;
+  --color-eucalyptus: #6B7F71;
+  --color-gold: #C5A059;
+  --color-gold-light: #DFC388;
+  --color-gold-dark: #9E7C3B;
+  --color-ink: #232B25;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html,
+  body {
+    background-color: #EFECE6;
+    color: #232B25;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Subtle luxury watercolor paper grain */
+.paper-grain {
+  background-color: #FAF7F2;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(197, 160, 89, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 84% 78%, rgba(107, 127, 113, 0.09) 0%, transparent 46%),
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.65) 0%, transparent 70%);
+}
+
+/* Translucent cream silk-organza ribbon sheen */
+.satin-ribbon-v {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 253, 249, 0.25) 0%,
+    rgba(255, 253, 249, 0.72) 16%,
+    rgba(245, 238, 224, 0.56) 46%,
+    rgba(255, 255, 255, 0.82) 76%,
+    rgba(224, 213, 194, 0.45) 100%
+  );
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+  border-left: 1px solid rgba(255, 255, 255, 0.65);
+  border-right: 1px solid rgba(220, 206, 182, 0.55);
+  box-shadow: 0 2px 14px rgba(35, 43, 37, 0.14);
+}
+
+.satin-ribbon-h {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 249, 0.25) 0%,
+    rgba(255, 253, 249, 0.72) 16%,
+    rgba(245, 238, 224, 0.56) 46%,
+    rgba(255, 255, 255, 0.82) 76%,
+    rgba(224, 213, 194, 0.45) 100%
+  );
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+  border-top: 1px solid rgba(255, 255, 255, 0.65);
+  border-bottom: 1px solid rgba(220, 206, 182, 0.55);
+  box-shadow: 0 4px 16px rgba(35, 43, 37, 0.14);
+}
+
+/* 3D perspective helpers for envelope flap */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Brushed champagne gold text gradient accent */
+.text-gold-metallic {
+  background: linear-gradient(135deg, #b38b40 0%, #d8b976 45%, #b58d44 75%, #9a742f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom hairline scrollbars hidden inside mobile frame */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="iconGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E6CA8E" />
+      <stop offset="48%" stop-color="#C5A059" />
+      <stop offset="100%" stop-color="#A8823B" />
+    </linearGradient>
+  </defs>
+  <!-- Deep botanical sage circular seal -->
+  <circle cx="32" cy="32" r="30" fill="#2F4538" />
+  <circle cx="32" cy="32" r="27.5" stroke="url(#iconGold)" stroke-width="1.2" stroke-opacity="0.75" />
+
+  <!-- Intertwined MV monogram scaled and centered inside 64x64 -->
+  <g transform="translate(8, 12.5) scale(0.19)" fill="url(#iconGold)" stroke="url(#iconGold)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 20 39 H 50 V 42 H 40 V 156 H 51 V 159 H 19 V 156 H 33 V 42 H 20 Z" stroke-width="2" />
+    <path d="M 39 41 L 85 139 C 90 151 87 166 76 168 C 67 170 63 160 68 148 L 122 44 L 127 47 L 74 150 C 70 158 72 164 76 163 C 82 162 82 152 77 141 L 34 45 Z" stroke-width="2" />
+    <path d="M 125 46 C 117 26 104 16 90 16 C 72 16 61 30 62 45 C 63 59 75 67 86 64 C 91 62 94 58 92 54 C 90 51 86 52 85 55 C 84 58 81 60 77 59 C 70 57 67 49 68 41 C 70 29 80 21 92 22 C 104 23 114 33 121 48 Z" stroke-width="1.6" />
+    <circle cx="88" cy="57" r="4.2" stroke-width="0" />
+    <path d="M 113 39 H 144 V 42 H 129 V 146 C 129 173 147 192 174 192 C 197 192 212 176 211 154 C 210 135 194 123 176 125 C 162 126 151 135 150 147 C 149 154 155 158 159 156 C 163 154 162 149 158 148 C 155 147 156 141 161 137 C 168 130 181 129 191 135 C 202 142 206 156 202 169 C 197 182 184 188 171 187 C 148 185 135 168 135 144 V 42 H 113 Z" stroke-width="1.6" />
+    <circle cx="156" cy="152" r="4.2" stroke-width="0" />
+    <path d="M 129 41 L 176 149 L 172 152 L 122 43 Z" stroke-width="2" />
+    <path d="M 173 151 L 214 41 L 219 42 L 176 153 Z" stroke-width="1.6" />
+    <path d="M 199 39 H 232 V 42 H 199 Z" stroke-width="2" />
+  </g>
+</svg>
