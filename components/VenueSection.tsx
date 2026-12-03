@@ -8,10 +8,12 @@ import {
   BotanicalDivider,
   VenueCornerFlourish,
 } from "./botanical/BotanicalAssets";
+import { SectionScrollCue } from "./SectionScrollCue";
 
 export function VenueSection() {
   return (
     <section
+      id="venue"
       aria-label="Celebration Venue"
       className="relative w-full overflow-hidden bg-[#2F4538] text-[#FAF7F2]"
     >
@@ -41,39 +43,39 @@ export function VenueSection() {
           />
 
           <div className="relative z-10 flex flex-col items-center">
-            <h2 className="font-serif text-[34px] leading-tight font-medium text-[#FAF7F2]">
+            <h2 className="font-serif text-[38px] leading-tight font-medium text-[#FAF7F2]">
               The Celebration
             </h2>
-            <p className="mt-1.5 font-sans text-[10px] font-semibold tracking-[0.28em] text-[#DFC388] uppercase">
+            <p className="mt-1.5 font-sans text-[11.5px] font-semibold tracking-[0.26em] text-[#DFC388] uppercase">
               Engagement Ceremony
             </p>
 
-            <div className="my-5 w-44">
+            <div className="my-5 w-48">
               <BotanicalDivider className="w-full" light />
             </div>
 
-            <h3 className="font-serif text-[26px] font-semibold tracking-[0.08em] text-[#FAF7F2] uppercase">
+            <h3 className="font-serif text-[30px] font-semibold tracking-[0.08em] text-[#FAF7F2] uppercase">
               CSM HALL
             </h3>
-            <p className="mt-1 font-sans text-[11px] font-medium tracking-[0.22em] text-[#DFC388] uppercase">
+            <p className="mt-1 font-sans text-[12.5px] font-medium tracking-[0.2em] text-[#DFC388] uppercase">
               Le Méridien Kochi, Ernakulam
             </p>
 
-            <div className="mt-5 flex flex-col items-center gap-0.5 font-serif text-[16.5px] leading-relaxed italic text-[#FAF7F2]/90">
+            <div className="mt-5 flex flex-col items-center gap-1 font-serif text-[19px] leading-relaxed italic text-[#FAF7F2]/95">
               <span>Wednesday, 27 January 2027</span>
               <span>Muhurtam: 9:40 AM – 10:35 AM</span>
               <span>Followed by Lunch</span>
             </div>
 
             {/* Interactive Zero-Cost Action Buttons */}
-            <div className="mt-7 flex w-full flex-col items-center gap-3">
+            <div className="mt-7 flex w-full flex-col items-center gap-3.5">
               <a
                 href={EVENT_DETAILS.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full max-w-[240px] items-center justify-center gap-2 rounded-full border border-[#DFC388]/60 bg-[#FAF7F2] px-5 py-3 font-sans text-[11px] font-semibold tracking-[0.18em] text-[#2F4538] uppercase shadow-md transition-all hover:bg-[#EFECE6] active:scale-[0.98]"
+                className="inline-flex w-full max-w-[260px] items-center justify-center gap-2 rounded-full border border-[#DFC388]/60 bg-[#FAF7F2] px-6 py-3.5 font-sans text-[12px] font-semibold tracking-[0.18em] text-[#2F4538] uppercase shadow-md transition-all hover:bg-[#EFECE6] active:scale-[0.98]"
               >
-                <MapPin className="h-3.5 w-3.5 text-[#C5A059]" />
+                <MapPin className="h-4 w-4 text-[#C5A059]" />
                 Find on Map
               </a>
 
@@ -81,21 +83,29 @@ export function VenueSection() {
                 href={buildGoogleCalendarUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full max-w-[240px] items-center justify-center gap-2 rounded-full border border-[#DFC388]/75 bg-[#C5A059] px-5 py-3 font-sans text-[11px] font-semibold tracking-[0.18em] text-[#232B25] uppercase shadow-md transition-all hover:bg-[#DFC388] active:scale-[0.98]"
+                className="inline-flex w-full max-w-[260px] items-center justify-center gap-2 rounded-full border border-[#DFC388]/75 bg-[#C5A059] px-6 py-3.5 font-sans text-[12px] font-semibold tracking-[0.18em] text-[#232B25] uppercase shadow-md transition-all hover:bg-[#DFC388] active:scale-[0.98]"
               >
-                <CalendarPlus className="h-3.5 w-3.5" />
+                <CalendarPlus className="h-4 w-4" />
                 Save the Date
               </a>
             </div>
+
+            {/* Down Arrow Cue */}
+            <SectionScrollCue
+              targetId="countdown"
+              label="Countdown"
+              dark
+              className="mt-7"
+            />
           </div>
         </div>
       </div>
 
-      {/* Waterfront Estate Panorama */}
+      {/* Botanical floral garland bridging #2F4538 into #FAF7F2 Countdown */}
       <div className="relative mt-2 aspect-video w-full transform-gpu overflow-hidden">
         <Image
-          src="/images/waterfront-panorama.jpg"
-          alt="Waterfront pavilion and palm-lined estate watercolor painting"
+          src="/images/botanical-sage-transition.jpg"
+          alt="White magnolia and eucalyptus botanical garland transition"
           fill
           loading="eager"
           sizes="(max-width: 430px) 100vw, 430px"
@@ -107,7 +117,7 @@ export function VenueSection() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#FAF7F2] to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#FAF7F2] to-transparent"
         />
       </div>
     </section>

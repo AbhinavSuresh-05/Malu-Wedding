@@ -674,3 +674,153 @@ export function MonogramMV({ className = "w-28 h-24" }: { className?: string }) 
     </svg>
   );
 }
+
+/**
+ * Two intertwined champagne-gold & rose-gold engagement rings forming
+ * an infinity (∞) "forever" symbol with a sparkling diamond solitaire & olive leaves.
+ */
+export function IntertwinedRingsInfinity({
+  className = "w-44 h-24",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg
+      aria-label="Two intertwined engagement rings forming an infinity symbol"
+      viewBox="0 0 220 116"
+      fill="none"
+      className={className}
+    >
+      <defs>
+        <linearGradient id="ringGoldA" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#F3DFB1" />
+          <stop offset="35%" stopColor="#C5A059" />
+          <stop offset="70%" stopColor="#9E7C3B" />
+          <stop offset="100%" stopColor="#E6CA8E" />
+        </linearGradient>
+        <linearGradient id="ringGoldB" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#E8CFA0" />
+          <stop offset="40%" stopColor="#B88E44" />
+          <stop offset="75%" stopColor="#DFC388" />
+          <stop offset="100%" stopColor="#8E6B2B" />
+        </linearGradient>
+        <radialGradient id="diamondGlow" cx="50%" cy="50%" r="55%">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="55%" stopColor="#F8F6F0" />
+          <stop offset="100%" stopColor="#DFC388" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      {/* Subtle botanical sage sprigs cradling the rings */}
+      <g opacity="0.82">
+        <path
+          d="M 32 82 C 20 72 14 58 18 44"
+          stroke="#2F4538"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 18 68 C 9 64 6 54 11 46 C 18 51 21 60 18 68 Z"
+          fill="#6B7F71"
+        />
+        <path
+          d="M 24 80 C 16 82 9 76 9 68 C 17 69 22 74 24 80 Z"
+          fill="#2F4538"
+        />
+        <path
+          d="M 188 82 C 200 72 206 58 202 44"
+          stroke="#2F4538"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 202 68 C 211 64 214 54 209 46 C 202 51 199 60 202 68 Z"
+          fill="#6B7F71"
+        />
+        <path
+          d="M 196 80 C 204 82 211 76 211 68 C 203 69 198 74 196 80 Z"
+          fill="#2F4538"
+        />
+      </g>
+
+      {/* Left Ring (tilted slightly to interlock into ∞ figure-8) */}
+      <g transform="rotate(-10 78 60)">
+        {/* Outer bevel */}
+        <ellipse
+          cx="78"
+          cy="60"
+          rx="39"
+          ry="31"
+          stroke="url(#ringGoldA)"
+          strokeWidth="6.5"
+        />
+        {/* Inner highlight rim */}
+        <ellipse
+          cx="78"
+          cy="60"
+          rx="37"
+          ry="29"
+          stroke="#FFF8EA"
+          strokeWidth="1"
+          opacity="0.7"
+        />
+      </g>
+
+      {/* Right Ring (tilted opposite way) */}
+      <g transform="rotate(10 142 60)">
+        <ellipse
+          cx="142"
+          cy="60"
+          rx="39"
+          ry="31"
+          stroke="url(#ringGoldB)"
+          strokeWidth="6.5"
+        />
+        <ellipse
+          cx="142"
+          cy="60"
+          rx="37"
+          ry="29"
+          stroke="#FFF8EA"
+          strokeWidth="1"
+          opacity="0.7"
+        />
+      </g>
+
+      {/* Over-under interlock patch so left ring passes cleanly OVER right ring at top crossover */}
+      <g transform="rotate(-10 78 60)">
+        <path
+          d="M 103 37 A 39 31 0 0 1 116 56"
+          stroke="url(#ringGoldA)"
+          strokeWidth="6.8"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 103 37 A 37 29 0 0 1 114 55"
+          stroke="#FFF8EA"
+          strokeWidth="1"
+          opacity="0.75"
+        />
+      </g>
+
+      {/* Solitaire diamond bezel & sparkle at the upper center crest */}
+      <circle cx="110" cy="40" r="14" fill="url(#diamondGlow)" />
+      <g transform="translate(110, 32)">
+        {/* Prong setting */}
+        <polygon
+          points="0,-9 8,-2 5,7 -5,7 -8,-2"
+          fill="#FFFFFF"
+          stroke="#C5A059"
+          strokeWidth="1.2"
+        />
+        <polygon points="0,-9 4,-2 0,3 -4,-2" fill="#F2EDE2" opacity="0.85" />
+        {/* Twinkling starburst */}
+        <path
+          d="M 0 -15 L 1.2 -10 L 6 -9 L 1.2 -8 L 0 -3 L -1.2 -8 L -6 -9 L -1.2 -10 Z"
+          fill="#DFC388"
+          opacity="0.9"
+        />
+      </g>
+    </svg>
+  );
+}

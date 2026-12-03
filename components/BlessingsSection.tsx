@@ -6,33 +6,35 @@ import {
   BotanicalDivider,
   BotanicalHeartCrest,
 } from "./botanical/BotanicalAssets";
+import { SectionScrollCue } from "./SectionScrollCue";
 
 export function BlessingsSection() {
   return (
     <section
+      id="blessings"
       aria-label="Family Invitation and Blessings"
       className="relative bg-[#FAF7F2] pt-8 text-center"
     >
-      <div className="px-7 pb-4">
+      <div className="px-6 pb-4">
         <div className="mb-3 flex justify-center">
           <BotanicalHeartCrest className="h-12 w-16" />
         </div>
 
-        <h2 className="font-serif text-[32px] leading-tight font-medium text-[#2F4538]">
+        <h2 className="font-serif text-[36px] leading-tight font-medium text-[#2F4538]">
           With Joy &amp; Blessings
         </h2>
 
-        <div className="mx-auto my-4 w-44">
+        <div className="mx-auto my-4 w-48">
           <BotanicalDivider className="w-full" />
         </div>
 
-        <div className="mx-auto max-w-[320px] space-y-4 font-serif text-[17.5px] leading-[1.68] text-[#232B25]/85">
+        <div className="mx-auto max-w-[348px] space-y-4 font-serif text-[20px] leading-[1.66] text-[#232B25]/90">
           <p>
             With grateful hearts and boundless joy, we warmly welcome our
             beloved family and dear friends to share in a cherished milestone.
           </p>
           <p>
-            As Dr. Malavika and Dr. Vishnu take their first steps toward a
+            As Malavika and Vishnu take their first steps toward a
             lifelong journey together, your gracious presence, prayers, and
             blessings mean the world to us.
           </p>
@@ -43,7 +45,7 @@ export function BlessingsSection() {
       <div className="relative mx-auto mt-2 aspect-[9/14] w-full max-w-[368px] transform-gpu overflow-hidden">
         <Image
           src="/images/couple-sketch.png"
-          alt="Hand-painted watercolor portrait of Dr. Malavika and Dr. Vishnu framed by white magnolias and eucalyptus"
+          alt="Hand-painted watercolor portrait of Malavika and Vishnu framed by white magnolias and eucalyptus"
           fill
           loading="eager"
           sizes="(max-width: 430px) 90vw, 368px"
@@ -51,14 +53,21 @@ export function BlessingsSection() {
         />
       </div>
 
-      <div className="px-7 pt-2 pb-6">
-        <p className="font-serif text-[19px] italic text-[#2F4538]">
+      <div className="px-7 pt-2 pb-4">
+        <p className="font-serif text-[21px] italic text-[#2F4538]">
           With love,
           <br />
           <span className="text-[#7D5E22]">
             The Families of Malavika &amp; Vishnu
           </span>
         </p>
+
+        {/* Down Arrow Cue */}
+        <SectionScrollCue
+          targetId="venue"
+          label="The Venue"
+          className="mt-6"
+        />
       </div>
 
       {/* Painted Courtyard Fountain Garden Panorama */}

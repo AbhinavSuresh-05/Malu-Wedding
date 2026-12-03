@@ -7,6 +7,7 @@ import {
   BotanicalDivider,
   BotanicalHeartCrest,
 } from "./botanical/BotanicalAssets";
+import { SectionScrollCue } from "./SectionScrollCue";
 
 interface TimelineEvent {
   time: string;
@@ -55,29 +56,25 @@ const TIMELINE_EVENTS: TimelineEvent[] = [
 export function TimelineSection() {
   return (
     <section
+      id="timeline"
       aria-label="Engagement Day Schedule"
-      className="bg-[#FAF7F2] px-4 pt-8 pb-12 text-center"
+      className="bg-[#FAF7F2] px-4 pt-8 pb-10 text-center"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.65 }}
-      >
-        <h2 className="font-serif text-[34px] leading-tight font-medium text-[#2F4538]">
+      <div>
+        <h2 className="font-serif text-[38px] leading-tight font-medium text-[#2F4538]">
           The Day
         </h2>
-        <p className="mt-1 font-sans text-[10px] font-semibold tracking-[0.26em] text-[#526658] uppercase">
+        <p className="mt-1 font-sans text-[11.5px] font-semibold tracking-[0.24em] text-[#526658] uppercase">
           Wednesday, 27 January
         </p>
 
         <div className="mt-4 flex justify-center">
-          <BotanicalHeartCrest className="h-10 w-14" />
+          <BotanicalHeartCrest className="h-11 w-15" />
         </div>
-      </motion.div>
+      </div>
 
-      {/* Alternating Vertical Timeline with Hand-Painted Watercolor Vignettes (matching reel 00:18-00:20) */}
-      <div className="relative mx-auto mt-8 max-w-[366px]">
+      {/* Alternating Vertical Timeline with Hand-Painted Watercolor Vignettes */}
+      <div className="relative mx-auto mt-8 max-w-[376px]">
         <div
           aria-hidden="true"
           className="absolute top-3 bottom-3 left-1/2 w-[1.5px] -translate-x-1/2"
@@ -93,7 +90,7 @@ export function TimelineSection() {
             return (
               <motion.div
                 key={event.title}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15, margin: "0px 0px 140px 0px" }}
                 transition={{
@@ -103,17 +100,17 @@ export function TimelineSection() {
                 }}
                 className="relative grid grid-cols-[1fr_28px_1fr] items-center"
               >
-                {/* Left Column: Text OR Watercolor Vignette */}
+                {/* Left Column */}
                 <div className="flex justify-end pr-3">
                   {textOnLeft ? (
                     <div className="text-right">
-                      <span className="font-sans text-[9.5px] font-semibold tracking-[0.14em] text-[#7D5E22] uppercase">
+                      <span className="font-sans text-[11px] font-semibold tracking-[0.12em] text-[#7D5E22] uppercase">
                         {event.time}
                       </span>
-                      <h3 className="mt-0.5 font-serif text-[17.5px] leading-snug font-semibold text-[#2F4538]">
+                      <h3 className="mt-0.5 font-serif text-[20px] leading-snug font-semibold text-[#2F4538]">
                         {event.title}
                       </h3>
-                      <p className="mt-0.5 font-serif text-[13px] italic text-[#526658]">
+                      <p className="mt-1 font-serif text-[16.5px] leading-snug font-medium italic text-[#3D5244]">
                         {event.subtitle}
                       </p>
                     </div>
@@ -143,17 +140,17 @@ export function TimelineSection() {
                   </div>
                 </div>
 
-                {/* Right Column: Watercolor Vignette OR Text */}
+                {/* Right Column */}
                 <div className="flex justify-start pl-3">
                   {!textOnLeft ? (
                     <div className="text-left">
-                      <span className="font-sans text-[9.5px] font-semibold tracking-[0.14em] text-[#7D5E22] uppercase">
+                      <span className="font-sans text-[11px] font-semibold tracking-[0.12em] text-[#7D5E22] uppercase">
                         {event.time}
                       </span>
-                      <h3 className="mt-0.5 font-serif text-[17.5px] leading-snug font-semibold text-[#2F4538]">
+                      <h3 className="mt-0.5 font-serif text-[20px] leading-snug font-semibold text-[#2F4538]">
                         {event.title}
                       </h3>
-                      <p className="mt-0.5 font-serif text-[13px] italic text-[#526658]">
+                      <p className="mt-1 font-serif text-[16.5px] leading-snug font-medium italic text-[#3D5244]">
                         {event.subtitle}
                       </p>
                     </div>
@@ -174,7 +171,14 @@ export function TimelineSection() {
         </div>
       </div>
 
-      <div className="mt-10 flex justify-center">
+      {/* Down Arrow Cue */}
+      <SectionScrollCue
+        targetId="attire"
+        label="Attire & Dress Code"
+        className="mt-8"
+      />
+
+      <div className="mt-7 flex justify-center">
         <BotanicalDivider className="w-60" />
       </div>
     </section>

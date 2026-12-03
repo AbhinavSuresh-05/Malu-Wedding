@@ -17,7 +17,7 @@ class AmbientAudioController {
     this.hasCustomMp3 = hasCustomMp3;
     if (!hasCustomMp3 || this.audioEl) return;
 
-    const el = new Audio("/audio/theme.mp3");
+    const el = new Audio("/audio/theme.mp3?v=2");
     el.loop = true;
     el.preload = "auto";
     el.volume = 0.65;

@@ -71,6 +71,18 @@ const plusJakartaSans = localFont({
   display: "swap",
 });
 
+const pinyonScript = localFont({
+  src: [
+    {
+      path: "../node_modules/@fontsource/pinyon-script/files/pinyon-script-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-script",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Dr. Malavika & Dr. Vishnu — Engagement Invitation",
   description:
@@ -94,7 +106,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorantGaramond.variable} ${plusJakartaSans.variable} scroll-smooth antialiased`}
+      className={`${cormorantGaramond.variable} ${plusJakartaSans.variable} ${pinyonScript.variable} scroll-smooth antialiased`}
     >
       <body className="min-h-dvh bg-[#EFECE6] text-[#232B25] font-sans selection:bg-[#C5A059]/20 selection:text-[#2F4538]">
         {children}

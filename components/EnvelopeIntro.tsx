@@ -482,22 +482,33 @@ export function EnvelopeIntro({ isOpening, onOpen }: EnvelopeIntroProps) {
           </div>
         </div>
 
-        {/* Subtle pulsing prompt below the bow */}
+        {/* Catchy, high-contrast eye-catching prompt below the bow */}
         <motion.div
-          initial={{ opacity: 0.9, y: 0 }}
+          initial={{ opacity: 0.96, y: 0, scale: 1 }}
           animate={
             isOpening
-              ? { opacity: 0, y: 12 }
-              : { opacity: [0.68, 1, 0.68], y: 0 }
+              ? { opacity: 0, y: 12, scale: 0.95 }
+              : { opacity: 1, y: [0, -4, 0], scale: [1, 1.035, 1] }
           }
           transition={
             isOpening
-              ? { duration: 0.45 }
-              : { duration: 2.5, repeat: Infinity, ease: "easeInOut" }
+              ? { duration: 0.4 }
+              : { duration: 2.1, repeat: Infinity, ease: "easeInOut" }
           }
-          className="pointer-events-none absolute inset-x-0 bottom-14 z-40 flex justify-center"
+          className="pointer-events-none absolute inset-x-0 bottom-14 z-40 flex justify-center px-4"
         >
-          <span className="rounded-full border border-[#C5A059]/45 bg-[#FAF7F2]/90 px-6 py-2.5 font-sans text-[10px] font-semibold tracking-[0.26em] text-[#2F4538] uppercase shadow-md backdrop-blur-md">
+          <span className="inline-flex items-center gap-2.5 rounded-full border-2 border-[#DFC388] bg-[#2F4538]/95 px-7 py-3.5 font-sans text-[12.5px] font-semibold tracking-[0.22em] text-[#FAF7F2] uppercase shadow-[0_10px_30px_rgba(35,43,37,0.38),0_0_22px_rgba(223,195,136,0.45)] backdrop-blur-md">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#DFC388"
+              strokeWidth="1.8"
+              className="h-4 w-4 shrink-0"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <polyline points="3,7 12,13 21,7" />
+            </svg>
             Tap to Open Invitation
           </span>
         </motion.div>

@@ -2,12 +2,14 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { ambientAudio } from "@/lib/audio";
-import { AttireFooterSection } from "./AttireFooterSection";
+import { AttireSection, ClosingFooter } from "./AttireFooterSection";
 import { AudioToggle } from "./AudioToggle";
 import { BlessingsSection } from "./BlessingsSection";
 import { CountdownSection } from "./CountdownSection";
 import { EnvelopeIntro } from "./EnvelopeIntro";
+import { ForeverTeaserCard } from "./ForeverTeaserCard";
 import { HeroInvitationCard } from "./HeroInvitationCard";
+import { RsvpSection } from "./RsvpSection";
 import { TimelineSection } from "./TimelineSection";
 import { VenueSection } from "./VenueSection";
 
@@ -22,7 +24,6 @@ export function InvitationExperience({
   const revealTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    // Buffer MP3 right away so tapping envelope starts music immediately on mobile
     ambientAudio.preload(hasCustomAudio);
 
     return () => {
@@ -37,7 +38,6 @@ export function InvitationExperience({
     if (isOpening || isRevealed) return;
     setIsOpening(true);
 
-    // Call start synchronously in tap handler for mobile Chrome/Safari audio policy
     void ambientAudio.start(hasCustomAudio).then((started) => {
       setIsAudioPlaying(started);
     });
@@ -83,23 +83,32 @@ export function InvitationExperience({
           !isRevealed ? "h-dvh overflow-hidden" : ""
         }`}
       >
-        {/* Section 1: Full-Bleed Scenic Watercolor Hero Invitation */}
-        <HeroInvitationCard isRevealed={isOpening || isRevealed} />
+        {/* Cover Card: "Forever has a nice ring to it" + Intertwined Infinity Rings */}
+        <ForeverTeaserCard isRevealed={isOpening || isRevealed} />
 
-        {/* Section 2: Live Botanical Countdown */}
-        <CountdownSection />
+        {/* Section 1: Formal Engagement Invitation Card */}
+        <HeroInvitationCard />
 
-        {/* Section 3: Family Invitation, Couple Sketch & Courtyard Panorama */}
+        {/* Section 2: Family Invitation, Couple Sketch & Courtyard Panorama */}
         <BlessingsSection />
 
-        {/* Section 4: Dark Sage Venue Card & Waterfront Panorama */}
+        {/* Section 3: Dark Sage Venue Card & Waterfront Panorama */}
         <VenueSection />
+
+        {/* Section 4: Live Botanical Countdown */}
+        <CountdownSection />
 
         {/* Section 5: Muhurtam & Event Schedule Timeline */}
         <TimelineSection />
 
-        {/* Section 6: Attire, Guest Colour Palette & Closing MV Wreath */}
-        <AttireFooterSection onReplayEnvelope={handleReplayEnvelope} />
+        {/* Section 6: Attire & Guest Colour Palette */}
+        <AttireSection />
+
+        {/* Section 7: Join Us RSVP (Google Sheets) */}
+        <RsvpSection />
+
+        {/* Closing MV Wreath & Replay */}
+        <ClosingFooter onReplayEnvelope={handleReplayEnvelope} />
       </main>
 
       {/* Floating Bottom-Right Glassmorphic Audio Toggle */}
