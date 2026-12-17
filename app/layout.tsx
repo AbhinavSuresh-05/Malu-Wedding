@@ -84,14 +84,20 @@ const pinyonScript = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Dr. Malavika & Dr. Vishnu — Engagement Invitation",
+  title: "Malavika & Vishnu — Engagement Invitation",
   description:
-    "Together with their families, Dr. Malavika & Dr. Vishnu invite you to celebrate their engagement on Wednesday, 27 January 2027 at CSM Hall, Le Méridien Kochi.",
+    "Welcome to our engagement ceremony! Join Malavika & Vishnu and our families in celebrating this joyful milestone.",
   openGraph: {
-    title: "Dr. Malavika & Dr. Vishnu — Engagement Invitation",
+    title: "Malavika & Vishnu — Engagement Invitation",
     description:
-      "Wednesday, 27 January 2027 · Muhurtam 9:40 AM – 10:35 AM · CSM Hall, Le Méridien Kochi, Ernakulam",
+      "Welcome to our engagement ceremony! Join Malavika & Vishnu and our families in celebrating this joyful milestone.",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Malavika & Vishnu — Engagement Invitation",
+    description:
+      "Welcome to our engagement ceremony! Join Malavika & Vishnu and our families in celebrating this joyful milestone.",
   },
 };
 
